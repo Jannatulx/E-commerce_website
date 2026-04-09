@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Data</title>
+</head>
+<body>
+    <h1>Contact Data</h1>
+    <ul>
+        {% for contact in contacts %}
+            <li>
+                <strong>Full Name:</strong> {{ contact.full_name }}<br>
+                <strong>Email:</strong> {{ contact.email }}<br>
+                <strong>Message:</strong> {{ contact.message }}<br>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,355 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecommerce website</title>
+    <link rel="stylesheet" href="staticfiles/css/main.css" >
+    <script
+      src="https://kit.fontawesome.com/0e53af926d.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <!--header section-->
+
+    <header>
+      <div id="header">
+        <div class="header-logo">
+          <a href="home.html"><img src="{% static 'images/logo.png' %}" alt="" ></a>
+        </div>
+        <div class="header-list">
+          <nav class="header-list-nav">
+            <ul>
+              <li><a href="{% url 'home' %}">Home</a></li>
+              <li><a href="{% url 'beauty' %}">Beauty</a></li>
+              <li><a href="{% url 'jewellery' %}">Jewellery</a></li>
+              <li><a href="{% url 'aboutus' %}">About Us</a></li>
+              <li><a href="{% url 'contact' %}">Contact Us</a></li>
+              <li><a href="{% url 'signin' %}">My Cara Rewards</a></li>
+
+              <li> <a href="{% url 'payment' %}"><i class="fa fa-bag-shopping"></i></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+
+      <style>
+        
+        @import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+/* global styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "League Spartan", sans-serif;
+}
+
+h1 {
+  font-size: 50px;
+  line-height: 64px;
+  color: #222;
+}
+h2 {
+  font-size: 46px;
+  line-height: 54px;
+  color: #222;
+}
+h4 {
+  font-size: 20px;
+  color: #222;
+}
+h6 {
+  font-weight: 700;
+  font-size: 12px;
+}
+p {
+  font-size: 16px;
+  font-style: oblique;
+  color: #0b0c0c;
+  margin: 15px 0 20px 0;
+}
+.section-p1 {
+  padding: 40px 0;
+}
+.section-m1 {
+  margin: 40px 0;
+}
+
+
+button.normal {
+  font-size: 14px;
+  font-weight: 600px;
+  padding: 15px 30px;
+  color: #000;
+  background-color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: 0.2s;
+}
+button.normal:hover {
+  background-color: #088178;
+  color: #fff;
+}
+body {
+  width: 100%;
+}
+
+/* header styles */
+
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #e3e6f3;
+  padding: 15px 60px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+  z-index: 999;
+  position:fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.header-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-list-nav ul {
+  display: flex;
+}
+.header-list-nav ul li {
+  list-style-type: none;
+  padding: 0 20px;
+  position: relative;
+}
+.header-list-nav ul a {
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  transition: 0.3s ease;
+}
+.header-list-nav ul a:hover,
+.header-list-nav ul a.active {
+  color: #088178;
+  content: "";
+}
+.header-list-icon a {
+  color: #1a1a1a;
+  padding-left: 20px;
+  transition: 0.3s ease;
+}
+.header-list-icon a:hover,
+.header-list-nav ul a.active {
+  color: #088178;
+}
+.header-list-nav ul li a:hover::after,
+.header-list-nav ul li a.active::after {
+  content: "";
+  width: 30%;
+  height: 2px;
+  background: #088178;
+  position: absolute;
+  bottom: -4px;
+  left: 20px;
+}
+</style>
+
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Information</title>
+    <link rel="stylesheet" href="staticfiles/css/delivery.css" />
+    <style>
+        body, h1, h2, h3, p, ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* Apply some basic styling to the page */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px;
+}
+
+h2 {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 25px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+ul {
+    list-style: disc;
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+/* Style the "Delivery Information" section */
+#delivery-info {
+    background-image: url("/staticfiles/images/deliveryexpress-delivery-concept-checking-delivery-service-app-on-mobile-phone-delivery-truck-with-cardboard-boxes-on-mobile-phone-and-city-background-vector.jpg");
+    background-color: #eae4e4;
+    border-radius: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 35px;
+}
+
+/* Add additional styles as needed */
+
+/* You can also add media queries for responsiveness */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    h2 {
+        font-size: 24px;
+    }
+    /* Adjust other styles for smaller screens */
+}
+
+    </style>
+</head>
+<body>
+    <!-- Add your header or navigation here if needed -->
+
+    <section id="delivery-info">
+        <div class="container">
+            <h2>Delivery Information</h2>
+            <p>We offer reliable and efficient delivery <!services to ensure your order reaches you on time.</p>
+            <h3>Shipping Options</h3>
+            <ul>
+                <li><strong>Standard Shipping:</strong> Estimated delivery within 5-7 business days.</li>
+                <li><strong>Express Shipping:</strong> Guaranteed delivery within 2-3 business days.</li>
+                <li><strong>International Shipping:</strong> Delivery times vary by location.</li>
+            </ul>
+            <h3>Shipping Costs</h3>
+            <p>Shipping costs are calculated based on your location and the selected shipping method. You can view the exact shipping cost during checkout.</p>
+            <h3>Tracking Your Order</h3>
+            <p>Once your order is shipped, you will receive a tracking number via email. You can use this number to track the status of your delivery.</p>
+            <h3>Return Policy</h3>
+            <p>If you're not satisfied with your purchase, you can return it within 30 days of delivery. Please refer to our <a href="return-policy.html">Return Policy</a> for more details.</p>
+        </div>
+    </section>
+
+    <!-- Add other sections or content here -->
+
+    <!-- Add your footer here if needed -->
+    <footer>
+        <div id="footer">
+          <div class="contact">
+        <a href="indext.html"><img src="{% images/logo.png}" alt="" /></a>
+            <br> <br>
+            <br> 
+            <h3>Contact</h3>
+            <address>
+              <p><b>Address:</b> CHITTAGONG</p>
+              <p><b>Phone:</b> 0123-456789</p>
+              <p><b>Hours</b> 24 HOURS OPEN</p>
+            </address>
+            <h3>Follow Us</h3>
+            <br> 
+            <div class="socials">
+              <a href="#"><i class="fa-brands fa-facebook-square"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#"><i class="fa-brands fa-telegram"></i></a>
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="about">
+            <h3>About</h3>
+            <br> 
+            <a href="{% url 'aboutus' %}">About Us</a>
+            <a href="{% url 'delivery' %}">Delivery Information</a>
+            <a href="{% url 'privacy' %}">Privacy Policy</a>
+            <a href="{% url 'terms' %}">Terms & Conditions</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+          </div>
+          <div class="myaccount ">
+            <h3>My account</h3>
+            <br> 
+            
+          <a href="{% url 'signin' %}">Sign In</a>
+            <a href="{% url 'viewcart' %}">View Cart</a>
+            <a href="{% url 'wishlist' %}">My Wishlist</a>
+            <a href="{% url 'track' %}">Track My Order</a>
+            <a href="{% url 'help2' %}">Help</a>
+          </div>
+          {% load static %}
+          <div class="install">
+            <h3>Install App</h3>
+            <br> 
+            <p>From App Store or Google Play</p>
+            <div class="download">
+              <a href="indext.html"><img src="{% static 'images/pay/app.jpg' %}" alt=""></a>
+              <a href="#"><img src="{% static 'images/pay/play.jpg' %}" alt=""></a>
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="{% static 'images/pay/pay.png' %}" alt="">
+          </div>
+          
+        </div>
+      </footer>
+      <style>
+        #footer{
+  display: flex;
+  align-items:flex-start;
+  justify-content: space-between;
+  padding: 75px;
+  background-color: #ececec;
+}
+#footer div{
+}
+#footer p, #footer a{
+  color: rgb(109, 109, 109);
+  text-decoration: none;
+}
+#footer a:hover{
+  color:#088178;
+}
+#footer .about a{
+  display: block;
+  padding:8px 0;
+}
+#footer .myaccount a{
+  display: block;
+  padding:8px 0;
+}
+#footer .download img{
+  border: 1px solid #08817969;
+  border-radius: 7px;
+}
+
+
+      </style>
+  
+
+    <!-- Add other sections or content here -->
+
+    <!-- Add your footer here if needed -->
+</body>
+</html>
+
